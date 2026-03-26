@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OT Lit Exam Flashcards</title>
+<style>
+  :root {
+    --bg: #f2eadf;
+    --bg-deep: #d9c7ae;
+    --panel: rgba(255, 249, 240, 0.88);
+    --panel-strong: rgba(255, 252, 247, 0.96);
+    --text: #2d2217;
+    --muted: #695847;
+    --accent: #7a4326;
+    --accent-2: #b86e39;
+    --line: rgba(75, 50, 31, 0.16);
+    --shadow: 0 20px 60px rgba(69, 42, 18, 0.14);
+    --radius: 26px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    margin: 0;
+    color: var(--text);
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(255,255,255,0.7), transparent 32%),
+      radial-gradient(circle at bottom right, rgba(122,67,38,0.16), transparent 25%),
+      linear-gradient(160deg, var(--bg) 0%, #e8dccb 48%, var(--bg-deep) 100%);
+  }
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  .page {
+    width: min(1380px, calc(100vw - 24px));
+    margin: 0 auto;
+    padding: 18px 0 28px;
+  }
+
+  .hero {
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--line);
+    border-radius: 34px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,247,238,0.72)),
+      repeating-linear-gradient(-45deg, rgba(122,67,38,0.03) 0 12px, rgba(255,255,255,0) 12px 24px);
+    box-shadow: var(--shadow);
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: clamp(2.2rem, 4vw, 4.3rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+
+  .hero p {
+    max-width: 880px;
+    margin: 14px 0 0;
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: clamp(1rem, 1.6vw, 1.1rem);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 18px;
+  }
+
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  .sidebar {
+    padding: 16px;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.52);
+    border: 1px solid var(--line);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat-value {
+    margin-top: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .controls {
+    display: grid;
+    gap: 10px;
+  }
+
+  .input,
+  .select,
+  .btn,
+  .chip {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 253, 250, 0.9);
+  }
+
+  .input,
+  .select {
+    width: 100%;
+    padding: 12px 14px;
+  }
+
+  .btn {
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  }
+
+  .btn:hover,
+  .chip:hover {
+    transform: translateY(-1px);
+    background: rgba(255,255,255,1);
+  }
+
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff9f4;
+    border-color: transparent;
+    font-weight: 700;
+  }
+
+  .deck-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .chip {
+    display: grid;
+    gap: 3px;
+    width: 100%;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  }
+
+  .chip strong {
+    font-size: 0.98rem;
+  }
+
+  .chip span {
+    color: var(--muted);
+    font-size: 0.83rem;
+    line-height: 1.35;
+  }
+
+  .chip.active {
+    background: linear-gradient(135deg, #fffefb, #f4dfc7);
+    border-color: rgba(122,67,38,0.34);
+  }
+
+  .help {
+    padding: 14px;
+    border: 1px dashed rgba(122,67,38,0.24);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.4);
+    color: var(--muted);
+    line-height: 1.55;
+    font-size: 0.93rem;
+  }
+
+  .main {
+    padding: 18px;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+
+  .topline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tag {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.62);
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .progress-shell {
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.5);
+  }
+
+  .progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.22s ease;
+  }
+
+  .card-stage {
+    perspective: 1800px;
+    min-height: clamp(180px, calc((100vh - 380px) * 0.6), 312px);
+  }
+
+  .card {
+    position: relative;
+    min-height: clamp(180px, calc((100vh - 380px) * 0.6), 312px);
+    transform-style: preserve-3d;
+    transition: transform 0.56s cubic-bezier(.2,.7,.2,1);
+  }
+
+  .card.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: clamp(10px, 1.2vh, 14px);
+    padding: clamp(16px, 2vw, 24px);
+    border-radius: 34px;
+    border: 1px solid rgba(122,67,38,0.16);
+    backface-visibility: hidden;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .front {
+    background:
+      radial-gradient(circle at top right, rgba(184,110,57,0.16), transparent 28%),
+      linear-gradient(145deg, rgba(255,255,255,0.98), rgba(255,247,237,0.92));
+  }
+
+  .back {
+    transform: rotateY(180deg);
+    background:
+      radial-gradient(circle at top left, rgba(122,67,38,0.14), transparent 28%),
+      linear-gradient(145deg, #fff8ef, #f8ead9);
+  }
+
+  .face-label {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .question,
+  .answer {
+    margin: 0;
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .question {
+    font-size: clamp(2rem, 3vw, 3.4rem);
+  }
+
+  .answer {
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+
+  .content-block {
+    display: grid;
+    gap: 6px;
+  }
+
+  .prompt,
+  .source-box {
+    padding: 10px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.58);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .source-box {
+    margin-top: auto;
+  }
+
+  .source-box strong {
+    color: var(--text);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .empty {
+    display: none;
+    padding: 22px;
+    border-radius: 22px;
+    border: 1px dashed var(--line);
+    background: rgba(255,255,255,0.44);
+    text-align: center;
+    color: var(--muted);
+  }
+
+  @media (max-width: 1120px) {
+    .layout { grid-template-columns: 1fr; }
+    .card-stage, .card { min-height: clamp(168px, calc((100vh - 400px) * 0.6), 276px); }
+  }
+
+  @media (max-width: 680px) {
+    .page { width: min(100vw - 12px, 1380px); }
+    .hero { border-radius: 24px; }
+    .panel { border-radius: 22px; }
+    .main, .sidebar { padding: 14px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card-stage, .card { min-height: clamp(156px, calc((100vh - 420px) * 0.6), 240px); }
+    .actions { justify-content: stretch; }
+    .actions .btn { flex: 1 1 150px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hero">
+    <p class="eyebrow">OT Literature Exam Practice</p>
+    <h1>Flashcards for your upcoming OT Lit exam</h1>
+    <p>
+      This browser app quizzes students with a front-side question, gives them time to think, and reveals the answer when they choose.
+      Every card in this file was written from Dr. Miller's PowerPoint slides for class, with source slide references shown on each card.
+    </p>
+  </section>
+
+  <section class="layout">
+    <aside class="panel sidebar">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Deck</div>
+          <div class="stat-value" id="deckLabel">All decks</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Cards</div>
+          <div class="stat-value" id="cardCount">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Progress</div>
+          <div class="stat-value" id="progressLabel">0%</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Mode</div>
+          <div class="stat-value" id="modeLabel">Study</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" class="input" type="search" placeholder="Search cards, books, or answers">
+        <select id="deckSelect" class="select"></select>
+        <button id="shuffleBtn" class="btn">Shuffle this deck</button>
+      </div>
+
+      <div class="deck-list" id="deckButtons"></div>
+
+      <div class="help">
+        Click the card or use <strong>Space</strong>/<strong>Enter</strong> to reveal the answer.
+        Use the left and right arrow keys to move between cards.
+      </div>
+    </aside>
+
+    <main class="panel main">
+      <div class="topline">
+        <div class="tags">
+          <div class="tag" id="deckTitleTag">All decks</div>
+          <div class="tag" id="positionTag">Card 0 of 0</div>
+          <div class="tag" id="statusTag">Questions first</div>
+        </div>
+      </div>
+
+      <div class="progress-shell">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div class="card-stage">
+        <article id="card" class="card" tabindex="0" aria-live="polite">
+          <section class="face front">
+            <div class="content-block">
+              <div class="face-label">Question</div>
+              <p class="question" id="questionText">Loading cards...</p>
+            </div>
+            <div class="prompt" id="promptText">
+              Think through the answer before revealing it.
+            </div>
+            <div class="source-box" id="frontSourceBox">
+              <strong>Source:</strong> Slide reference will appear here.
+            </div>
+          </section>
+
+          <section class="face back">
+            <div class="content-block">
+              <div class="face-label">Answer</div>
+              <p class="answer" id="answerText">...</p>
+            </div>
+            <div class="prompt">
+              These answers are drawn from the class slides listed for this exam set.
+            </div>
+            <div class="source-box" id="backSourceBox">
+              <strong>Source:</strong> Slide reference will appear here.
+            </div>
+          </section>
+        </article>
+      </div>
+
+      <div class="actions">
+        <button id="prevBtn" class="btn">Previous</button>
+        <button id="flipBtn" class="btn primary">Reveal answer</button>
+        <button id="nextBtn" class="btn">Next</button>
+      </div>
+
+      <div id="emptyState" class="empty">
+        No cards match the current search. Try another term or switch decks.
+      </div>
+    </main>
+  </section>
+</div>
+
+<script>
+const DECKS = [
+  {
+    id: "geography",
+    title: "OT Geography",
+    subtitle: "Fertile Crescent, nations, capitals, and rivers",
+    cards: [
+      { q: "What four major regions open the geography slides?", a: "The Arabian Desert, Mediterranean Sea, Fertile Crescent, and Mountains.", source: "11 OT Geography 1 Fertile Crescent.pptx, slides 1-4" },
+      { q: "Why is the Mediterranean Sea presented as important geographically?", a: "It is a huge barrier for travel in the ancient world.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 3" },
+      { q: "Why does the Arabian Desert matter for Old Testament travel?", a: "It prohibited travel and forced movement through the more hospitable corridor of the Fertile Crescent.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 3" },
+      { q: "Why are the mountains grouped with the sea and desert?", a: "Because they also prohibit robust travel or movement.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 3" },
+      { q: "Why is the Fertile Crescent so important in the slides?", a: "It was the only pathway suitable for travel and living.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 3" },
+      { q: "How was the western side of the Fertile Crescent watered?", a: "By the prevailing moisture from the Mediterranean, especially in Israel.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 3" },
+      { q: "How was the north and east of the Fertile Crescent watered?", a: "By the Tigris and Euphrates rivers.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 3" },
+      { q: "Why do the geography slides warn that nations come and go?", a: "Because the course covers about 1,500 years from Genesis to Malachi, so the great powers are not all dominant at the same time.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 5" },
+      { q: "What role does Egypt play in Israel’s story according to the slide?", a: "Egypt figures into Israel’s history from Abraham in Genesis 12 down to the escape from slavery in Exodus.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 6" },
+      { q: "What do the slides say about Assyria?", a: "God uses Assyria to exile the northern ten tribes, Israel, in 722 BC.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 6" },
+      { q: "What do the slides say about Babylon?", a: "Babylon destroys Jerusalem and exiles the two southern tribes in 586 BC.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 6" },
+      { q: "What do the slides say about Persia?", a: "Persia plays only a small role in the Old Testament, but Esther lives there after the exile is over.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 6" },
+      { q: "Which capital cities are highlighted on the geography map?", a: "Jerusalem, Damascus, Nineveh, Babylon, and Susa.", source: "11 OT Geography 1 Fertile Crescent.pptx, slides 8-9" },
+      { q: "Which major bodies of water and rivers are named in the geography lesson?", a: "The Mediterranean Sea, Sea of Galilee, Dead Sea, Red Sea, Persian Gulf, Jordan River, Euphrates River, Tigris River, and Nile River.", source: "11 OT Geography 1 Fertile Crescent.pptx, slide 10" }
+    ]
+  },
+  {
+    id: "psalms",
+    title: "Psalms",
+    subtitle: "Prayer book, structure, and key messianic emphases",
+    cards: [
+      { q: "How do the slides describe Psalms on the opening title slide?", a: "Israel’s prayer book, or meditations on Deuteronomy, and even 'what would Jesus think.'", source: "20 psalms.pptx, slide 1" },
+      { q: "What historical span do the slides show for Psalms?", a: "From Moses through David and Solomon, the divided kingdom, exile, and return.", source: "20 psalms.pptx, slide 2" },
+      { q: "Who are the major authors listed for Psalms?", a: "David 73, Sons of Korah 11, Asaph 12, Heman and Ethan 2, Moses and Solomon 3, and anonymous writers 49.", source: "20 psalms.pptx, slides 3-4" },
+      { q: "How are the Psalms organized according to the lecture slides?", a: "Into five books: 1-41, 42-72, 73-89, 90-106, and 107-150.", source: "20 psalms.pptx, slides 7-10" },
+      { q: "What do Psalms 1 and 2 do for the whole book in the slide presentation?", a: "They introduce the whole Psalter: Psalm 1 highlights meditation on Torah and Psalm 2 highlights trust in Messiah.", source: "20 psalms.pptx, slides 8-10" },
+      { q: "What does 'maskil' mean in the Psalms slides?", a: "A poem that teaches us to be skillful at living.", source: "20 psalms.pptx, slide 12" },
+      { q: "What does 'mikhtam' mean in the Psalms slides?", a: "A witty or ingenious poem.", source: "20 psalms.pptx, slide 12" },
+      { q: "What is a 'song of ascents' according to the lecture slides?", a: "A song sung on the way up to Jerusalem.", source: "20 psalms.pptx, slide 12" },
+      { q: "What does 'Selah' mean in the Psalms lecture?", a: "Pause and think about it; a musical interlude.", source: "20 psalms.pptx, slide 13" },
+      { q: "How is Psalm 2 framed in the slides?", a: "As more than the second psalm; it is an introduction to the whole book with a focus on God’s Messiah.", source: "20 psalms.pptx, slide 20" },
+      { q: "Who speaks in Psalm 2:1-3 in the lecture breakdown?", a: "The narrator speaks.", source: "20 psalms.pptx, slide 21" },
+      { q: "Who speaks in Psalm 2:4-6 in the lecture breakdown?", a: "The Father speaks.", source: "20 psalms.pptx, slide 22" },
+      { q: "Who speaks in Psalm 2:7-9 in the lecture breakdown?", a: "The King speaks.", source: "20 psalms.pptx, slide 23" },
+      { q: "What closing call does Psalm 2 make in the final section shown on the slides?", a: "Serve the Lord with fear, kiss the Son, and take refuge in him.", source: "20 psalms.pptx, slide 25" },
+      { q: "How do the slides describe Psalm 110?", a: "As the most directly messianic of all the Psalms.", source: "20 psalms.pptx, slide 31" },
+      { q: "Who does the lecture say quotes Psalm 110 in the New Testament?", a: "Jesus, Peter at Pentecost, and the author of Hebrews.", source: "20 psalms.pptx, slides 33, 42" },
+      { q: "How does Psalm 110 present the Messiah according to the slides?", a: "As both King and Priest forever in the order of Melchizedek.", source: "20 psalms.pptx, slides 42, 46-47" },
+      { q: "What details from Psalm 22 are emphasized in the lecture slides?", a: "My God, my God; insults; 'let the Lord rescue him'; physical suffering of crucifixion; pierced hands and feet; and divided garments.", source: "20 psalms.pptx, slide 53" }
+    ]
+  },
+  {
+    id: "proverbs",
+    title: "Proverbs",
+    subtitle: "Wisdom, flourishing, and the order of creation",
+    cards: [
+      { q: "How do the slides define wisdom in Proverbs?", a: "A universal search to learn by observation and human experience how the Creator designed creation to function and then order behavior accordingly.", source: "25 proverbs.pptx, slide 2" },
+      { q: "What is the goal of wisdom in Proverbs according to the lecture?", a: "To achieve life as it is supposed to be.", source: "25 proverbs.pptx, slide 2" },
+      { q: "What general principle does Proverbs teach about the world?", a: "It shows how God has generally designed the world to work and how following his ways directs people toward flourishing.", source: "25 proverbs.pptx, slide 6" },
+      { q: "What two qualifications do the slides add to Proverbs’ general principle?", a: "Job shows that good people do not always finish first, and Ecclesiastes shows how the curse introduces pain, suffering, and death.", source: "25 proverbs.pptx, slides 6-7" },
+      { q: "How do the slides contrast wisdom literature with direct divine speech?", a: "Wisdom sounds like human wise speech, while direct revelation says things like 'Thus saith the Lord.'", source: "25 proverbs.pptx, slide 8" },
+      { q: "What foundational assumption about reality appears in the Proverbs slides?", a: "There is no division between secular and sacred; God’s guidance for flourishing covers all of life.", source: "25 proverbs.pptx, slide 9" },
+      { q: "What do the Proverbs slides say about how truth is discovered?", a: "God creates and embeds truth in reality, and we discover it through experience and careful observation.", source: "25 proverbs.pptx, slide 9" },
+      { q: "What do the slides say about order in the universe?", a: "God embedded the universe with order, so if you live according to it you do well, and if not you have yourself to blame.", source: "25 proverbs.pptx, slides 10, 12, 41" },
+      { q: "How do the slides use the word 'hedonism' in the Proverbs lecture?", a: "They say classic hedonism asks what is good for humans, and from this perspective it is 'next to godliness' because God’s ways lead to life now.", source: "25 proverbs.pptx, slides 10, 12" },
+      { q: "How is persuasion described in the Proverbs lecture?", a: "It is based on consensus, appealing to what all know to be true rather than on a direct divine command.", source: "25 proverbs.pptx, slides 12, 41" }
+    ]
+  },
+  {
+    id: "ecclesiastes",
+    title: "Ecclesiastes",
+    subtitle: "Vanity, the curse, and learning to enjoy God’s gifts",
+    cards: [
+      { q: "What word bookends Ecclesiastes according to the slides?", a: "Vanity.", source: "26-27 ecclesiastes.pptx, slides 25, 32, 61" },
+      { q: "How do the slides define 'vanity'?", a: "It is the trouble that comes from the curse of Genesis 3, including transience, perplexity, futility, and death.", source: "26-27 ecclesiastes.pptx, slides 25-28" },
+      { q: "Why do the slides say vanity cannot just mean 'living apart from God'?", a: "Because Ecclesiastes uses vanity for all people, not just the sinner.", source: "26-27 ecclesiastes.pptx, slide 24" },
+      { q: "Which passages are used to explain vanity?", a: "Romans 8, Genesis 3, and Ecclesiastes 3.", source: "26-27 ecclesiastes.pptx, slides 25-28" },
+      { q: "What major point is stated in Ecclesiastes 1:2-4 on the slides?", a: "Everything is vanity and all of life is affected by the curse.", source: "26-27 ecclesiastes.pptx, slide 32" },
+      { q: "What three 'cures' does the lecture say Solomon tested?", a: "Sensuality, intellectualism, and labor.", source: "26-27 ecclesiastes.pptx, slide 38" },
+      { q: "How does Ecclesiastes show sensuality is ineffective?", a: "Pleasure, laughter, wine, projects, wealth, and sexual delights still end in vanity and chasing the wind.", source: "26-27 ecclesiastes.pptx, slides 39-41" },
+      { q: "How does Ecclesiastes show intellectualism is ineffective?", a: "Wisdom is better than folly, but both the wise man and the fool die and are forgotten.", source: "26-27 ecclesiastes.pptx, slides 42-43" },
+      { q: "How does Ecclesiastes show labor is ineffective?", a: "A person toils with wisdom and skill and then must leave it to someone else, which is vanity and a great misfortune.", source: "26-27 ecclesiastes.pptx, slide 44" },
+      { q: "What positive response does Ecclesiastes 2:24-26 teach in the slides?", a: "Eat, drink, and find satisfaction in work as a gift from the hand of God.", source: "26-27 ecclesiastes.pptx, slides 22, 45" },
+      { q: "What does Ecclesiastes 3:1-8 emphasize in the lecture?", a: "There is an appointed time for everything, and you cannot simply avoid the painful sides of life.", source: "26-27 ecclesiastes.pptx, slides 46-47" },
+      { q: "What does Ecclesiastes 5:18-20 teach in the slides?", a: "It is good and proper to enjoy life, possessions, and work when God gives them.", source: "26-27 ecclesiastes.pptx, slide 52" },
+      { q: "What does Ecclesiastes 9:7-10 urge people to do?", a: "Eat with gladness, enjoy life with your wife, and do your work with all your might before the grave.", source: "26-27 ecclesiastes.pptx, slide 55" },
+      { q: "What exhortation is given in Ecclesiastes 12:1?", a: "Remember your Creator in the days of your youth before the days of trouble come.", source: "26-27 ecclesiastes.pptx, slide 60" },
+      { q: "What is the conclusion of the matter in Ecclesiastes?", a: "Fear God and keep his commandments.", source: "26-27 ecclesiastes.pptx, slide 62" }
+    ]
+  },
+  {
+    id: "song",
+    title: "Song of Songs",
+    subtitle: "Marriage, timing, and the power of love",
+    cards: [
+      { q: "What three interpretive options are listed for Song of Songs?", a: "Allegory, celebration, and manual.", source: "28 song.pptx, slides 3-4" },
+      { q: "How does the lecture critique the allegory reading of Song of Songs?", a: "It calls it a pseudo-spiritual approach that avoids the real issues.", source: "28 song.pptx, slide 4" },
+      { q: "Who are the main cast members in Song of Songs according to the slides?", a: "The groom or husband, the bride or wife, and the daughters of Jerusalem.", source: "28 song.pptx, slide 5" },
+      { q: "What literary form do the slides suggest for Song of Songs?", a: "A reader’s theater or opera.", source: "28 song.pptx, slide 5" },
+      { q: "Whose story is emphasized in the Song slides?", a: "It is the bride’s story told for the benefit of the daughters of Jerusalem.", source: "28 song.pptx, slide 5" },
+      { q: "How do the slides summarize the opening movement of the book?", a: "It is 'our joy in marriage and how we got there.'", source: "28 song.pptx, slide 7" },
+      { q: "What warning is highlighted from Song of Songs 2:7?", a: "Do not arouse or awaken love until it pleases.", source: "28 song.pptx, slide 10" },
+      { q: "What point does the lecture make from the bride leading up to 2:7?", a: "She shows that emotional, physical, and sexual intimacy in marriage is really good, but not to be entered before the right time.", source: "28 song.pptx, slide 9" },
+      { q: "How do the slides explain the imagery of a wall versus a door in Song 8?", a: "A wall is strengthened and encouraged, but a door is barricaded.", source: "28 song.pptx, slide 18" },
+      { q: "What practical message about marriage does the Song lecture emphasize?", a: "Love is powerful and must be handled in the right order and at the right time.", source: "28 song.pptx, slides 9-10, 18" }
+    ]
+  },
+  {
+    id: "prophecy",
+    title: "Prophecy",
+    subtitle: "Prophets, Deuteronomy, and time horizons",
+    cards: [
+      { q: "How are prophets defined in the prophecy slides?", a: "Prophets are truth proclaimers who are called by God.", source: "29 prophecy.pptx, slide 5" },
+      { q: "How do prophets differ from priests in the opening comparison?", a: "Priests are temple sacrificers by Aaronic lineage, while prophets are truth proclaimers called by God.", source: "29 prophecy.pptx, slide 5" },
+      { q: "What two things does the lecture say prophets understood about their assignment?", a: "They are like doctors who show up when the patient is sick, and they are deuteronomic preachers.", source: "29 prophecy.pptx, slides 7-8" },
+      { q: "Why do the slides say prophets always preach from Deuteronomy?", a: "Because Deuteronomy is the constitution, the law of the land.", source: "29 prophecy.pptx, slides 7-8" },
+      { q: "How is Elijah used as a test case in the prophecy lecture?", a: "He shows that a prophet applies Deuteronomy’s covenant blessings and curses, including rain and drought, to Israel’s situation.", source: "29 prophecy.pptx, slides 7-9" },
+      { q: "What kinds of prediction are distinguished in the prophecy slides?", a: "Natural prediction and supernatural prediction from God.", source: "29 prophecy.pptx, slide 10" },
+      { q: "How does Isaiah 61 function in the lecture?", a: "It brings together the favorable year of the Lord and the day of vengeance of our God.", source: "29 prophecy.pptx, slides 19-23" },
+      { q: "How does Luke 4 use Isaiah 61 according to the lecture slides?", a: "Jesus reads the part about the Lord’s favor, stops short of the vengeance line, and says the scripture is fulfilled in their hearing.", source: "29 prophecy.pptx, slides 21, 24" },
+      { q: "What major lesson does the prophecy lecture teach through Isaiah 61 and Luke 4?", a: "Prophecy can place future events together even when their fulfillment comes in different stages.", source: "29 prophecy.pptx, slides 20-24" }
+    ]
+  },
+  {
+    id: "jonah_nahum",
+    title: "Jonah and Nahum",
+    subtitle: "Mission and mercy, then justice and vengeance",
+    cards: [
+      { q: "How do the opening Jonah/Nahum slides summarize the two books?", a: "Jonah is a story of mission and mercy, while Nahum is a story of justice and vengeance.", source: "30 jonah Nahum.pptx, slide 1" },
+      { q: "What basic movement is shown for Jonah in the structural slide?", a: "Rescue, God’s word, prayer, and the point coming at the end.", source: "30 jonah Nahum.pptx, slides 2-3" },
+      { q: "What happens in Jonah 1:1-3 according to the slides?", a: "God tells Jonah to go to Nineveh, but Jonah runs away toward Tarshish from Joppa.", source: "30 jonah Nahum.pptx, slide 4" },
+      { q: "How do Jonah and the sailors contrast in chapter 1?", a: "The sailors are afraid and cry out while Jonah is asleep and resistant.", source: "30 jonah Nahum.pptx, slides 5-6" },
+      { q: "What does Jonah admit in the storm scene?", a: "He admits the storm is his fault and tells them to throw him into the sea.", source: "30 jonah Nahum.pptx, slide 8" },
+      { q: "What happens after Jonah is thrown overboard?", a: "The sea becomes calm and the sailors greatly fear the Lord, offer sacrifice, and make vows.", source: "30 jonah Nahum.pptx, slide 8" },
+      { q: "What does the lecture emphasize in Jonah 3?", a: "Jonah obeys, Nineveh repents, and God shows compassion instead of sending the threatened destruction.", source: "30 jonah Nahum.pptx, slides 10-11" },
+      { q: "Why is Jonah angry in chapter 4 according to the slides?", a: "Because he knows God is gracious, compassionate, slow to anger, abounding in love, and relenting from calamity.", source: "30 jonah Nahum.pptx, slide 12" },
+      { q: "What does the vine episode expose in Jonah?", a: "Jonah cares deeply about his comfort but resists God’s compassion for Nineveh.", source: "30 jonah Nahum.pptx, slides 13-15" },
+      { q: "What contrast is highlighted between Jonah and Nahum regarding Nineveh?", a: "Jonah preaches mercy and salvation to Nineveh, while Nahum announces destruction and comforts Israel.", source: "30 jonah Nahum.pptx, slide 26" },
+      { q: "How do the slides summarize Yahweh at the end of the Jonah/Nahum lesson?", a: "He is not just or merciful; he is just and merciful.", source: "30 jonah Nahum.pptx, slides 31-32" }
+    ]
+  },
+  {
+    id: "amos",
+    title: "Amos",
+    subtitle: "Bethel, judgment, and David’s restored house",
+    cards: [
+      { q: "How is Amos introduced on the opening slide?", a: "As 'Farmer Bob' going to the big city.", source: "31 amos.pptx, slide 1" },
+      { q: "Which kingdoms are paired in Amos’s historical setting slide?", a: "Jeroboam over Israel and Rehoboam over Judah.", source: "31 amos.pptx, slide 2" },
+      { q: "What was wrong with Bethel according to the Amos slides?", a: "It had wrong gods, wrong place, wrong personnel, and wrong times.", source: "31 amos.pptx, slides 4-7" },
+      { q: "Which Deuteronomy chapter is linked to Bethel’s wrong gods?", a: "Deuteronomy 13.", source: "31 amos.pptx, slide 4" },
+      { q: "Which Deuteronomy chapter is linked to Bethel’s wrong place?", a: "Deuteronomy 12.", source: "31 amos.pptx, slide 5" },
+      { q: "Which Deuteronomy chapter is linked to Bethel’s wrong personnel?", a: "Deuteronomy 18.", source: "31 amos.pptx, slide 6" },
+      { q: "Which Deuteronomy chapter is linked to Bethel’s wrong times?", a: "Deuteronomy 16.", source: "31 amos.pptx, slide 7" },
+      { q: "Why are the oracles against the nations important in Amos?", a: "They set up the shock that judgment is also coming on Israel.", source: "31 amos.pptx, slides 8-10" },
+      { q: "What image of Amos appears in the middle of the slide deck?", a: "Farmer Amos is treated badly by the religious establishment at Bethel.", source: "31 amos.pptx, slide 11" },
+      { q: "What promise is emphasized in Amos 9:11-12?", a: "God will restore David’s fallen tent, repair it, restore it, and build it again.", source: "31 amos.pptx, slides 14, 16-18" },
+      { q: "How do the Amos slides explain the time line of David’s fallen tent?", a: "David’s sons reign, then no sons reign after 586 BC, and finally the Son of David reigns.", source: "31 amos.pptx, slides 16-18" }
+    ]
+  },
+  {
+    id: "hosea",
+    title: "Hosea",
+    subtitle: "Bad news then good news",
+    cards: [
+      { q: "What is the basic theology of Hosea according to the slides?", a: "Bad news then good news: God breaks off the relationship because of unfaithfulness but renews it because of his faithfulness.", source: "31 hosea.pptx, slide 2" },
+      { q: "How do Deuteronomy 28 and 30 shape Hosea in the lecture?", a: "Deuteronomy 28 explains covenant curse and relationship rupture, while Deuteronomy 30 explains repentance, regathering, and renewal.", source: "31 hosea.pptx, slides 2-5" },
+      { q: "What four-part summary of Deuteronomy 30 appears in the Hosea slides?", a: "Exile, repentance, regathering, and new-covenant heart surgery.", source: "31 hosea.pptx, slide 5" },
+      { q: "What three channels are used to communicate Hosea’s message?", a: "The children’s names, the couple’s marriage, and the nation’s future.", source: "31 hosea.pptx, slides 6-7" },
+      { q: "Which three children’s names appear in Hosea?", a: "Jezreel, Lo-Ruhamah, and Lo-Ammi.", source: "31 hosea.pptx, slide 6" },
+      { q: "What does Jezreel mean in the Hosea lecture?", a: "To scatter or throw away, but also in a positive sense to plant like scattering seed.", source: "31 hosea.pptx, slide 9" },
+      { q: "What does Lo-Ruhamah mean in the Hosea slides?", a: "Not my loved one.", source: "31 hosea.pptx, slide 10" },
+      { q: "What does Lo-Ammi mean in the Hosea slides?", a: "Not my people.", source: "31 hosea.pptx, slide 10" },
+      { q: "How do the names reverse in the good-news section of Hosea?", a: "Jezreel becomes planting back in the land, Ruhamah becomes 'my loved one,' and Ammi becomes 'my people.'", source: "31 hosea.pptx, slide 12" },
+      { q: "How does the marriage storyline map onto Israel in the final Hosea slide?", a: "Marriage, unfaithfulness, divorce, years apart, and remarriage correspond to Sinai, the law, exile, the long separation, and the coming new-covenant restoration.", source: "31 hosea.pptx, slide 18" },
+      { q: "What future hope closes the Hosea slides?", a: "Israel will return and seek the Lord their God and David their king in the last days.", source: "31 hosea.pptx, slide 18" }
+    ]
+  },
+  {
+    id: "micah",
+    title: "Micah and Zephaniah",
+    subtitle: "Failed kings, Messiah, and undivided allegiance",
+    cards: [
+      { q: "How are Micah and Zephaniah introduced on the title slide?", a: "With the theme 'God the King and the Preserver of Truth.'", source: "32 micah.pptx, slide 1" },
+      { q: "What leadership point is made in the preview slide for Micah and Zephaniah?", a: "The world dreams about the leadership that only Jesus can give.", source: "32 micah.pptx, slide 3" },
+      { q: "What is the theme of Micah according to the lecture slide?", a: "Failed kings and the hope of a King who will not fail.", source: "32 micah.pptx, slide 6" },
+      { q: "What picture of the world does Micah 4:2-3 give in the slides?", a: "Many nations come to the mountain of the Lord, and swords are beaten into plowshares.", source: "32 micah.pptx, slide 7" },
+      { q: "What does Micah 5:2-4 predict in the lecture?", a: "A ruler will come from Bethlehem Ephrathah, shepherd Israel, and his greatness will reach the ends of the earth.", source: "32 micah.pptx, slides 9-10" },
+      { q: "What surprising statement about Israel appears in Micah 5:2-4 on the slides?", a: "Israel will be abandoned until the time when she who is in labor gives birth.", source: "32 micah.pptx, slides 9-11" },
+      { q: "What time horizons are shown in the Micah prophecy slide?", a: "The prophet’s own time, captivity and restoration, Christ’s first coming, and millennium with ultimate restoration.", source: "32 micah.pptx, slides 10-11" },
+      { q: "How do the Micah slides connect Messiah to earlier promises?", a: "They trace the promise line through Eve, Abraham, Judah, David, and then Micah 5:2-4.", source: "32 micah.pptx, slides 12-14" },
+      { q: "What is Zephaniah’s big warning according to the title slide for that section?", a: "God does not grade on a curve.", source: "32 micah.pptx, slide 15" },
+      { q: "What kind of sin is highlighted in Zephaniah 1:4-5 on the slides?", a: "Syncretistic worship, bowing to the starry host and also swearing by the Lord and Molech.", source: "32 micah.pptx, slide 18" }
+    ]
+  }
+];
+
+const state = {
+  deck: "all",
+  index: 0,
+  flipped: false,
+  search: "",
+  order: []
+};
+
+const els = {
+  deckLabel: document.getElementById("deckLabel"),
+  cardCount: document.getElementById("cardCount"),
+  progressLabel: document.getElementById("progressLabel"),
+  modeLabel: document.getElementById("modeLabel"),
+  deckTitleTag: document.getElementById("deckTitleTag"),
+  positionTag: document.getElementById("positionTag"),
+  statusTag: document.getElementById("statusTag"),
+  progressBar: document.getElementById("progressBar"),
+  questionText: document.getElementById("questionText"),
+  answerText: document.getElementById("answerText"),
+  promptText: document.getElementById("promptText"),
+  frontSourceBox: document.getElementById("frontSourceBox"),
+  backSourceBox: document.getElementById("backSourceBox"),
+  card: document.getElementById("card"),
+  searchInput: document.getElementById("searchInput"),
+  deckSelect: document.getElementById("deckSelect"),
+  deckButtons: document.getElementById("deckButtons"),
+  shuffleBtn: document.getElementById("shuffleBtn"),
+  prevBtn: document.getElementById("prevBtn"),
+  flipBtn: document.getElementById("flipBtn"),
+  nextBtn: document.getElementById("nextBtn"),
+  emptyState: document.getElementById("emptyState")
+};
+
+function flattenDecks() {
+  return DECKS.flatMap(deck => deck.cards.map((card, index) => ({
+    ...card,
+    deckId: deck.id,
+    deckTitle: deck.title,
+    subtitle: deck.subtitle,
+    key: `${deck.id}-${index}`
+  })));
+}
+
+const ALL_CARDS = flattenDecks();
+
+function shuffle(items) {
+  const copy = items.slice();
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getDeckTitle(id) {
+  if (id === "all") return "All decks";
+  return DECKS.find(deck => deck.id === id)?.title || "Selected deck";
+}
+
+function getDeckCards() {
+  const base = state.deck === "all"
+    ? ALL_CARDS
+    : ALL_CARDS.filter(card => card.deckId === state.deck);
+
+  const query = state.search.trim().toLowerCase();
+  if (!query) return base;
+
+  return base.filter(card => {
+    const haystack = `${card.q} ${card.a} ${card.source} ${card.deckTitle}`.toLowerCase();
+    return haystack.includes(query);
+  });
+}
+
+function resetOrder() {
+  state.order = shuffle(getDeckCards());
+  state.index = 0;
+  state.flipped = false;
+}
+
+function currentCards() {
+  return state.order;
+}
+
+function setDeck(id) {
+  state.deck = id;
+  resetOrder();
+  syncDeckControls();
+  render();
+}
+
+function syncDeckControls() {
+  const options = ['<option value="all">All decks</option>']
+    .concat(DECKS.map(deck => `<option value="${deck.id}">${deck.title}</option>`));
+  els.deckSelect.innerHTML = options.join("");
+  els.deckSelect.value = state.deck;
+
+  const entries = [{ id: "all", title: "All decks", subtitle: `${ALL_CARDS.length} total cards` }]
+    .concat(DECKS.map(deck => ({
+      id: deck.id,
+      title: deck.title,
+      subtitle: `${deck.cards.length} cards · ${deck.subtitle}`
+    })));
+
+  els.deckButtons.innerHTML = entries.map(entry => `
+    <button class="chip ${state.deck === entry.id ? "active" : ""}" data-deck="${entry.id}">
+      <strong>${entry.title}</strong>
+      <span>${entry.subtitle}</span>
+    </button>
+  `).join("");
+
+  els.deckButtons.querySelectorAll("[data-deck]").forEach(button => {
+    button.addEventListener("click", () => setDeck(button.dataset.deck));
+  });
+}
+
+function nextCard() {
+  const cards = currentCards();
+  if (!cards.length) return;
+  state.index = (state.index + 1) % cards.length;
+  state.flipped = false;
+  render();
+}
+
+function previousCard() {
+  const cards = currentCards();
+  if (!cards.length) return;
+  state.index = (state.index - 1 + cards.length) % cards.length;
+  state.flipped = false;
+  render();
+}
+
+function toggleFlip() {
+  if (!currentCards().length) return;
+  state.flipped = !state.flipped;
+  render();
+}
+
+function render() {
+  const cards = currentCards();
+  const total = cards.length;
+
+  if (state.index >= total) state.index = 0;
+  const card = cards[state.index];
+  const progress = total ? Math.round(((state.index + 1) / total) * 100) : 0;
+  const deckTitle = getDeckTitle(state.deck);
+  const filtered = state.search.trim().length > 0;
+
+  els.deckLabel.textContent = deckTitle;
+  els.cardCount.textContent = String(total);
+  els.progressLabel.textContent = `${progress}%`;
+  els.modeLabel.textContent = filtered ? "Filtered" : "Study";
+  els.deckTitleTag.textContent = deckTitle;
+  els.positionTag.textContent = total ? `Card ${state.index + 1} of ${total}` : "Card 0 of 0";
+  els.statusTag.textContent = state.flipped ? "Answer revealed" : "Questions first";
+  els.progressBar.style.width = `${progress}%`;
+  els.card.classList.toggle("flipped", state.flipped);
+
+  if (!card) {
+    els.questionText.textContent = "No matching cards.";
+    els.answerText.textContent = "Try another search or choose a different deck.";
+    els.promptText.textContent = "The card set is currently empty because nothing matches the active filter.";
+    els.frontSourceBox.innerHTML = "<strong>Source:</strong> Waiting for a matching card.";
+    els.backSourceBox.innerHTML = "<strong>Source:</strong> Waiting for a matching card.";
+    els.flipBtn.textContent = "Reveal answer";
+    els.emptyState.style.display = "block";
+    return;
+  }
+
+  els.questionText.textContent = card.q;
+  els.answerText.textContent = card.a;
+  els.promptText.textContent = `Pause and answer from memory before you click. Deck: ${card.deckTitle}.`;
+  els.frontSourceBox.innerHTML = `<strong>Source:</strong> ${card.source}`;
+  els.backSourceBox.innerHTML = `<strong>Source:</strong> ${card.source}`;
+  els.flipBtn.textContent = state.flipped ? "Hide answer" : "Reveal answer";
+  els.emptyState.style.display = "none";
+}
+
+els.deckSelect.addEventListener("change", event => setDeck(event.target.value));
+els.searchInput.addEventListener("input", event => {
+  state.search = event.target.value;
+  resetOrder();
+  render();
+});
+els.shuffleBtn.addEventListener("click", () => {
+  resetOrder();
+  render();
+});
+els.prevBtn.addEventListener("click", previousCard);
+els.nextBtn.addEventListener("click", nextCard);
+els.flipBtn.addEventListener("click", toggleFlip);
+els.card.addEventListener("click", toggleFlip);
+els.card.addEventListener("keydown", event => {
+  if (event.key === " " || event.key === "Enter") {
+    event.preventDefault();
+    toggleFlip();
+  }
+});
+
+window.addEventListener("keydown", event => {
+  if (event.target === els.searchInput) return;
+  if (event.key === "ArrowRight") nextCard();
+  if (event.key === "ArrowLeft") previousCard();
+  if (event.key === " " || event.key === "Enter") {
+    event.preventDefault();
+    toggleFlip();
+  }
+});
+
+syncDeckControls();
+resetOrder();
+render();
+</script>
+</body>
+</html>
