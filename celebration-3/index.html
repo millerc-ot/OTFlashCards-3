@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashcards for Celebration #3 · Old Testament Literature</title>
+<link rel="icon" href="../assets/book.svg">
+<link rel="stylesheet" href="../shared/style.css">
+<script defer src="../shared/reference.js"></script>
+<script defer src="cards.js"></script>
+<script defer src="../shared/app.js"></script>
+</head>
+<body data-unit="3">
+<header><div class="wrap row"><a class="brand row" href="../index.html"><img src="../assets/book.svg" alt="" width="42" height="42"><span>Old Testament Literature<small>Cedarville University</small></span></a>
+<div class="row tools"><button id="prof" aria-pressed="false">Professor mode</button><button id="help" aria-label="Help and keyboard shortcuts">?</button></div></div></header>
+<main class="wrap">
+<section class="banner"><div class="eyebrow">Spring 2027 &nbsp; / &nbsp; Dr. Chris Miller</div><h1>Celebration #3</h1><div class="range">Jeremiah through the end</div></section>
+<div id="alert" hidden role="alert"></div>
+<div class="layout">
+<aside>
+<div class="row progress"><div class="ring" id="ring"><strong id="pct"></strong></div><div><b>Your progress</b><small id="counters"></small></div></div>
+<div class="row statuses"><button id="missed" aria-pressed="false"></button><button id="saved" aria-pressed="false"></button></div>
+<div class="booksTop"><div class="eyebrow">Books &amp; subjects</div><button class="subtle" id="reset">Reset</button></div>
+<div id="books"></div>
+</aside>
+<section class="workspace" aria-label="Flashcards">
+<div class="row bar"><div class="modes row"><button id="study" class="active">Study</button><button id="exam">Timed exam</button></div><div class="row opts"><button id="visuals" aria-pressed="false">Visuals</button><button id="shuffle" aria-pressed="false">Shuffle</button></div></div>
+<div class="filters row"><label class="search row"><span id="magnifier"></span><input type="search" id="search" aria-label="Search questions and answers" placeholder="Search cards"></label><select id="theme" aria-label="Theme"></select><button id="clear" class="subtle">Clear</button></div>
+<div id="admin" hidden></div>
+<div class="row" id="examBar" hidden><b>Timed exam</b><time id="clock"></time><button id="finish">End exam</button></div>
+<div id="panel" aria-live="polite" aria-atomic="true"></div>
+<div id="nav" class="row"><button id="prev" aria-label="Previous card">Previous</button><span id="position"></span><button id="next" aria-label="Next card">Next</button></div>
+<div class="row foot"><button id="print">Print review sheet</button><a href="https://millerc-ot.github.io/ane-geography/" target="_blank" rel="noopener">Geography lesson</a></div>
+</section>
+</div>
+<footer>Old Testament Literature &nbsp; · &nbsp; Tuesday &amp; Thursday &nbsp; · &nbsp; Spring 2027</footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="row dhead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="inside"></div></dialog>
+<div id="sheet"></div><noscript>Enable JavaScript to study these cards.</noscript>
+</body></html>
