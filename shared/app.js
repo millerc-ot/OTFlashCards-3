@@ -194,7 +194,7 @@ function edit(add){
   const nums=f.slides.split(',').map(p=>p.split('-').map(Number));
   if(!f.q||!f.a||!f.book||!/^\d+(-\d+)?(,\d+(-\d+)?)*$/.test(f.slides)||nums.some(a=>a[0]<1||a.at(-1)>s.count||a.at(-1)<a[0])){$('validation').textContent='Enter text and valid slides from 1 to '+s.count+'.';return}
   if(f.keep&&c.visual?.slide&&(c.source!==s.key||!nums.some(a=>a[0]<=c.visual.slide&&a.at(-1)>=c.visual.slide))){$('validation').textContent='Keep the original illustration slide in the citation or remove the visual.';return}
-  const id=c.id||unit+'-draft-'+Date.now(),obj={...c,...f,id,revision:s.sha};
+  const id=c.id||unit+'-draft-'+Date.now(),obj={...c,...f,id,revision:CARDS.find(x=>x.source===s.key).revision};
   if(!f.keep)delete obj.visual;delete obj.keep;state.changes[id]=obj;delete state.grades[id];persist();dialog.close();refresh();clear();rebuild(id);
  };
 }
