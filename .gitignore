@@ -1,0 +1,13 @@
+__pycache__/
+.DS_Store
+node_modules/
+.env*
+*.pptx
+*.pdf
+*.docx
+*.zip
+*.local.json
+drive.json
+slides.json
+*.local.html
+private-inventory/
